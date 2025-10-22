@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 500px;
+    }
+    h2 { text-align: center; }
+    form { display: flex; flex-direction: column; }
+    label { margin-top: 10px; }
+    input, select {
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #007BFF;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover { background-color: #0056b3; }
+    #regSection { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LOGIN SECTION -->
+    <div id="loginSection">
+      <h2>Login</h2>
+      <form onsubmit="return loginUser(event)">
+        <label>Username:</label>
+        <input type="text" id="loginUsername" placeholder="Enter username" required>
+        <label>Password:</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" required>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <!-- REGISTRATION SECTION -->
+    <div id="regSection">
+      <h2>Registration Form</h2>
+      <form id="regForm" onsubmit="return validateForm(event)">
+        <label>First Name</label>
+        <input type="text" id="fname" minlength="1" maxlength="20" pattern="[A-Za-z]+" required>
+
+        <label>Last Name</label>
+        <input type="text" id="lname" minlength="1" maxlength="20" pattern="[A-Za-z]+" required>
+
+        <label>Username (6–10 chars)</label>
+        <input type="text" id="uname" minlength="6" maxlength="10" pattern="[A-Za-z0-9]+" required>
+
+        <label>Gender</label>
+        <input type="radio" name="gender" value="Male">Male
+        <input type="radio" name="gender" value="Female">Female
+        <input type="radio" name="gender" value="Others">Others
+
+        <label>Email Address</label>
+        <input type="email" id="email" minlength="4" maxlength="30" pattern="^[^@]+@[^@]+\.[a-zA-Z]{2,}$" required>
+
+        <label>Phone Number (10 digits)</label>
+        <input type="text" id="phone" pattern="^[0-9]{10}$" required>
+
+        <label>Address Line 1</label>
+        <input type="text" id="add1" minlength="5" maxlength="20" required>
+
+        <label>Address Line 2 (optional)</label>
+        <input type="text" id="add2" maxlength="20">
+
+        <label>Postal / ZIP Code</label>
+        <input type="text" id="zip" pattern="^[0-9]{4,10}$" required>
+
+        <label>Password (6–15 chars)</label>
+        <input type="password" id="pass" minlength="6" maxlength="15" required>
+
+        <label>
+          <input type="checkbox" id="agree" required>
+          I agree to Terms & Conditions
+        </label>
+
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Predefined single login user
+    const validUser = { username: "admin", password: "123456" };
+
+    // Show registration after login
+    function loginUser(event) {
+      event.preventDefault();
+      const user = document.getElementById("loginUsername").value.trim();
+      const pass = document.getElementById("loginPassword").value.trim();
+      if (user === validUser.username && pass === validUser.password) {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("regSection").style.display = "block";
+      } else {
+        alert("Invalid username or password!");
+      }
+    }
+
+    // Validate Registration Form
+    function validateForm(event) {
+      event.preventDefault();
+      const form = document.getElementById("regForm");
+
+      // Built-in validation
+      if (!form.checkValidity()) {
+        alert("Please fill all required fields correctly!");
+        return false;
+      }
+
+      alert("✅ Registration successful!");
+      form.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
